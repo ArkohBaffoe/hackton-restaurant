@@ -1,0 +1,184 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root {
+  --font-display: 'Plus Jakarta Sans', 'DM Sans', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+  --font-sans: 'Plus Jakarta Sans', 'DM Sans', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+  --font-mono: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+  --hairline-light: rgba(34, 27, 22, 0.08);
+  --hairline-strong: rgba(34, 27, 22, 0.15);
+  --hairline-dark: rgba(250, 245, 238, 0.12);
+}
+
+@layer base {
+  html {
+    background-color: #faf7f2;
+    color: #221b16;
+    scroll-behavior: smooth;
+  }
+
+  body {
+    font-family: var(--font-sans);
+    background-color: #faf7f2;
+    color: #221b16;
+    font-weight: 400;
+    letter-spacing: 0em;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+  }
+
+  h1,
+  h2,
+  h3,
+  h4 {
+    font-family: var(--font-display);
+    font-weight: 500;
+  }
+}
+
+.hairline {
+  border: 1px solid var(--hairline-light);
+}
+
+.hairline-b {
+  border-bottom: 1px solid var(--hairline-light);
+}
+
+.hairline-t {
+  border-top: 1px solid var(--hairline-light);
+}
+
+.hairline-dark {
+  border: 1px solid var(--hairline-dark);
+}
+
+.card-quiet {
+  background-color: #fffdf9;
+  border: 1px solid var(--hairline-light);
+  border-radius: 16px;
+  box-shadow: 0 2px 10px rgba(34, 27, 22, 0.04);
+}
+
+.panel-quiet {
+  background-color: #fffdf9;
+  border: 1px solid var(--hairline-light);
+  border-radius: 20px;
+  box-shadow: 0 10px 28px rgba(34, 27, 22, 0.06);
+}
+
+.btn-primary {
+  @apply inline-flex h-10 items-center justify-center gap-2 rounded-full bg-ember px-5 font-sans text-sm font-medium text-scene-text transition-[background-color,transform] duration-150 ease-calm hover:bg-ember-hover active:scale-[0.98] focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ember disabled:cursor-not-allowed disabled:opacity-50;
+}
+
+.btn-primary-lg {
+  @apply inline-flex h-11 items-center justify-center gap-2 rounded-full bg-ember px-6 font-sans text-sm font-medium text-scene-text transition-[background-color,transform] duration-150 ease-calm hover:bg-ember-hover active:scale-[0.98] focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-scene-text;
+}
+
+.btn-secondary {
+  @apply inline-flex h-10 items-center justify-center gap-2 rounded-full bg-raised px-5 font-sans text-sm font-medium text-ink transition-[background-color,transform] duration-150 ease-calm hover:bg-raised-hover active:scale-[0.98] focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ink disabled:cursor-not-allowed disabled:opacity-50;
+  border: 1px solid var(--hairline-light);
+}
+
+.btn-scene-secondary {
+  @apply inline-flex h-11 items-center justify-center gap-2 rounded-full bg-scene-raised/85 px-6 font-sans text-sm font-medium text-scene-text backdrop-blur-sm transition-[background-color,transform] duration-150 ease-calm hover:bg-scene-raised active:scale-[0.98] focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-scene-text;
+  border: 1px solid var(--hairline-dark);
+}
+
+.input-quiet {
+  @apply h-10 w-full rounded-xl bg-surface px-3.5 font-sans text-sm text-ink placeholder:text-muted transition-[border-color,background-color] duration-150 ease-calm focus:bg-white focus:outline-none focus:ring-2 focus:ring-ember/25;
+  border: 1px solid var(--hairline-strong);
+}
+
+/* Living dusk atmosphere animations (GPU transform & opacity only) */
+@keyframes courtyard-drift {
+  0% {
+    transform: scale(1) translate3d(0, 0, 0);
+  }
+  50% {
+    transform: scale(1.06) translate3d(-1.2%, -0.8%, 0);
+  }
+  100% {
+    transform: scale(1) translate3d(0, 0, 0);
+  }
+}
+
+@keyframes warm-glow-float {
+  0% {
+    opacity: 0.35;
+    transform: translate3d(0, 0, 0) scale(1);
+  }
+  50% {
+    opacity: 0.65;
+    transform: translate3d(14px, -18px, 0) scale(1.08);
+  }
+  100% {
+    opacity: 0.35;
+    transform: translate3d(0, 0, 0) scale(1);
+  }
+}
+
+@keyframes ember-rise {
+  0% {
+    opacity: 0;
+    transform: translate3d(0, 14px, 0);
+  }
+  20% {
+    opacity: 0.6;
+  }
+  80% {
+    opacity: 0.45;
+  }
+  100% {
+    opacity: 0;
+    transform: translate3d(10px, -44px, 0);
+  }
+}
+
+@keyframes calm-enter {
+  from {
+    opacity: 0;
+    transform: translateY(10px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.animate-courtyard {
+  animation: courtyard-drift 22s ease-in-out infinite;
+  will-change: transform;
+}
+
+.animate-warm-glow {
+  animation: warm-glow-float 11s ease-in-out infinite;
+  will-change: transform, opacity;
+}
+
+.animate-ember-1 {
+  animation: ember-rise 7s ease-in-out infinite;
+}
+
+.animate-ember-2 {
+  animation: ember-rise 9s ease-in-out 2.5s infinite;
+}
+
+.animate-ember-3 {
+  animation: ember-rise 8s ease-in-out 4.8s infinite;
+}
+
+.enter-rise {
+  animation: calm-enter 420ms cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .animate-courtyard,
+  .animate-warm-glow,
+  .animate-ember-1,
+  .animate-ember-2,
+  .animate-ember-3,
+  .enter-rise {
+    animation: none;
+  }
+}
